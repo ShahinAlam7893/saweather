@@ -27,7 +27,7 @@ class WeatherRepository {
       );
       return ForecastResponse.fromJson(res.data as Map<String, dynamic>);
     } on DioException catch (e) {
-      throw mapDioException(e); // UI পর্যন্ত শুধু Failure পৌঁছাবে
+      throw mapDioException(e);
     }
   }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:saweather/core/errors/error.dart'; // তোমার Failure ফাইল
+import 'package:saweather/core/errors/error.dart';
 import 'package:saweather/core/widgets/weather_error.dart';
 import 'package:saweather/features/weather/presentation/providers/weather_providers.dart';
 
@@ -21,7 +21,6 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final location = ref.watch(selectedLocationProvider);
 
-    // location না থাকলে weather নয়, গেট দেখাও
     if (location == null) {
       return const Scaffold(body: SafeArea(child: LocationGate()));
     }
