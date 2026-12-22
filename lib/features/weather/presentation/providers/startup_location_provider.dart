@@ -5,12 +5,12 @@ import 'package:saweather/core/location/location_service.dart';
 import 'weather_providers.dart';
 
 enum StartupLocationState {
-  checking, // খোঁজা হচ্ছে
-  needsPrimer, // permission চাওয়ার আগে ব্যাখ্যা দেখাও
-  serviceOff, // GPS বন্ধ
-  denied, // Deny করেছে (আবার চাওয়া যায়)
-  deniedForever, // চিরতরে বন্ধ (শুধু Settings থেকে)
-  error, // অবস্থান পাওয়া গেল না
+  checking, 
+  needsPrimer, 
+  serviceOff, 
+  denied, 
+  deniedForever,
+  error, 
 }
 
 final startupLocationProvider =
@@ -23,11 +23,10 @@ class StartupLocationController extends Notifier<StartupLocationState> {
 
   @override
   StartupLocationState build() {
-    Future.microtask(resolve); // তৈরি হওয়ার সাথে সাথে যাচাই শুরু
+    Future.microtask(resolve);
     return StartupLocationState.checking;
   }
 
-  /// অ্যাপ চালুতে এবং Settings থেকে ফিরলে চলে। কখনো dialog দেখায় না।
   Future<void> resolve() async {
     if (!await _service.isServiceEnabled()) {
       state = StartupLocationState.serviceOff;
@@ -37,7 +36,6 @@ class StartupLocationController extends Notifier<StartupLocationState> {
     await _handle(permission, afterRequest: false);
   }
 
-  /// "Allow location" বাটন চাপলে চলে। এখানেই system dialog আসে।
   Future<void> requestPermission() async {
     if (!await _service.isServiceEnabled()) {
       state = StartupLocationState.serviceOff;
@@ -66,7 +64,7 @@ class StartupLocationController extends Notifier<StartupLocationState> {
         if (pos == null) {
           state = StartupLocationState.error;
         } else {
-          // এটা বসলেই HomeScreen নিজে weather দেখাতে শুরু করবে
+
           ref
               .read(selectedLocationProvider.notifier)
               .select(pos.latitude, pos.longitude);

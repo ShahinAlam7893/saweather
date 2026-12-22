@@ -117,7 +117,6 @@ class ForecastResponse {
     );
   }
 
-  /// এখনকার ঘণ্টা থেকে পরের ২৪ ঘণ্টা (আজ + কাল মিলিয়ে)
   List<HourModel> get upcomingHours {
     final now = parseApiTime(location.localtime);
     final start = DateTime(now.year, now.month, now.day, now.hour);

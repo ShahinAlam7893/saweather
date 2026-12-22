@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:saweather/app/router/route_name.dart';
 import 'package:saweather/features/country/presentation/screens/saved_screen.dart';
+import 'package:saweather/features/location_search/presentation/screens/search_screen.dart';
 
 import '../../features/explore/presentation/screens/explore_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
@@ -56,6 +57,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      GoRoute(
+        path: RoutePaths.search,
+        name: RouteNames.search,
+        builder: (context, state) => const SearchScreen(),
+      ),
     ],
   );
+  
 });

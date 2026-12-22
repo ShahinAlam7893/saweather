@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:saweather/app/router/route_name.dart';
 import 'package:saweather/app/theme/app_text_styles.dart';
 import 'package:saweather/app/theme/app_theme.dart';
 import 'package:saweather/features/weather/presentation/providers/startup_location_provider.dart';
@@ -27,7 +29,6 @@ class _LocationGateState extends ConsumerState<LocationGate>
     super.dispose();
   }
 
-  /// Settings থেকে অ্যাপে ফিরলে নিজে নিজে আবার যাচাই
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
     if (s == AppLifecycleState.resumed) {
@@ -74,7 +75,7 @@ class _LocationGateState extends ConsumerState<LocationGate>
           Icons.lock_outline,
           'Location permission needed',
           'Without it we can\'t find your local weather. '
-              'You can allow it, or pick a city yourself.',
+              'You can allow it, or search for a city yourself.',
           'Try again',
           controller.requestPermission,
         ),
@@ -82,14 +83,14 @@ class _LocationGateState extends ConsumerState<LocationGate>
           Icons.settings_outlined,
           'Location is blocked',
           'Enable location for this app in Settings, '
-              'or pick a city yourself.',
+              'or search for a city yourself.',
           'Open settings',
           service.openAppSettings,
         ),
       _ => (
           Icons.cloud_off_outlined,
           'Couldn\'t get your location',
-          'Check your signal and try again, or pick a city.',
+          'Check your signal and try again, or search for a city.',
           'Retry',
           controller.resolve,
         ),
@@ -120,42 +121,9 @@ class _LocationGateState extends ConsumerState<LocationGate>
             ),
             SizedBox(height: 8.h),
             TextButton(
-              onPressed: () => _pickCity(context),
-              child: const Text('Choose a city instead'),
+              onPressed: () => context.pushNamed(RouteNames.search),
+              child: const Text('Search for a city instead'),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _pickCity(BuildContext context) {
-    // Search feature আসার আগ পর্যন্ত সাময়িক তালিকা
-    const cities = [
-      ('Dhaka', 23.8103, 90.4125),
-      ('Chattogram', 22.3569, 91.7832),
-      ('London', 51.5072, -0.1276),
-      ('New York', 40.7128, -74.0060),
-      ('Tokyo', 35.6762, 139.6503),
-      ('Dubai', 25.2048, 55.2708),
-    ];
-
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (sheetContext) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            for (final (name, lat, lon) in cities)
-              ListTile(
-                leading: const Icon(Icons.location_city),
-                title: Text(name),
-                onTap: () {
-                  ref.read(selectedLocationProvider.notifier).select(lat, lon);
-                  Navigator.pop(sheetContext);
-                },
-              ),
           ],
         ),
       ),

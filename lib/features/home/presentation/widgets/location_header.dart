@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:saweather/app/router/route_name.dart';
 import 'package:saweather/app/theme/app_text_styles.dart';
 import 'package:saweather/app/theme/app_theme.dart';
 import 'package:saweather/core/utils/weather_formatters.dart';
@@ -36,10 +38,9 @@ class LocationHeader extends StatelessWidget {
           ),
         ),
         IconButton(
+          tooltip: 'Search',
           icon: const Icon(Icons.search),
-          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Search coming soon')),
-          ),
+          onPressed: () => context.pushNamed(RouteNames.search),
         ),
       ],
     );

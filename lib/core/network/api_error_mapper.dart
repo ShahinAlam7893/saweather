@@ -36,8 +36,10 @@ Failure _fromResponse(Response<dynamic>? response){
 
   if(data is Map && data['error'] is Map){
     final error = data['error'] as Map;
-    final apiCode = data['code'] as int?;
-    final apiMessage = data['message'] as String?;
+    final code = error['code'];
+    apiCode = code is int ? code : int.tryParse('$code');
+    final message = error['message'];
+    apiMessage = message is String ? message : null;
   }
 
 
